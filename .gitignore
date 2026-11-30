@@ -1,0 +1,41 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+
+# Large datasets
+data/raw/*
+data/processed/*
+
+# Model artifacts
+artifacts/models/*
+artifacts/embeddings/*
+artifacts/tokenizers/*
+
+# Temporary files
+*.log
+*.tmp
+
+# Python testing
+.pytest_cache/
+.coverage
