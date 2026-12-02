@@ -1,29 +1,48 @@
 import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
+
+from load_data import load_ag_news
 
 
-def check_missing_values(df):
-    nombre_manq = df.isnull().sum()
-    pourcentage = (nombre_manq / len(df)) * 100
-    result = pd.DataFrame({
-        "Nombre de valeurs manquantes": nombre_manq,
-        "Pourcentage (%)": pourcentage
-    })
-    print("Valeurs manquantes:")
-    print(result)
+def explore_dataset(dataset):
+    train_df = dataset["train"].to_pandas()
+    test_df = dataset["test"].to_pandas()
+
+    print("TRAINING DATA")
+    print("Shape:", train_df.shape)
+    print("\nData types:")
+    print(train_df.dtypes)
+
+    print("\nMissing values:")
+    print(train_df.isnull().sum())
+
+    print("\nDuplicate articles:")
+    print(train_df["text"].duplicated().sum())
+
+    print("\nCategory distribution:")
+    print(train_df["label"].value_counts().sort_index())
+
+    print("\nTEST DATA")
+    print("Shape:", test_df.shape)
+    print("\nMissing values:")
+    print(test_df.isnull().sum())
 
 
-def check_duplicates(df):
-    nombre_duplicate = df.duplicated().sum()
-    print(f"Nombre de lignes dupliquees: {nombre_duplicate}")
+def analyze_text_length(dataset):
+    train_df = dataset["train"].to_pandas()
+
+    train_df["character_count"] = train_df["text"].apply(len)
+    train_df["word_count"] = train_df["text"].apply(lambda x: len(x.split()))
+
+    print("\nTEXT LENGTH ANALYSIS")
+
+    print("\nCharacter count:")
+    print(train_df["character_count"].describe())
+
+    print("\nWord count:")
+    print(train_df["word_count"].describe())
 
 
-def plot_class_distribution(df):
-    plt.figure(figsize=(8, 5))
-    sns.countplot(data=df, x="label")
-    plt.title("Distribution des classes AG News")
-    plt.xlabel("Classes")
-    plt.ylabel("Nombre d'articles")
-    plt.show()
+if __name__ == "__main__":
+    dataset = load_ag_news()
+    explore_dataset(dataset)
+    analyze_text_length(dataset)

@@ -1,31 +1,38 @@
-import pandas as pd
+
 from pathlib import Path
-from datasets import load_dataset
+
+from datasets import load_dataset, load_from_disk
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+RAW_DATA_PATH = PROJECT_ROOT / "data" / "raw" / "ag_news"
+
 
 def load_ag_news():
-    ds = load_dataset("fancyzhx/ag_news")
-    return ds
 
-def convert_to_dataframe(ds):
-    train_df = ds["train"].to_pandas()
-    test_df = ds["test"].to_pandas()
-    return train_df, test_df
+    if RAW_DATA_PATH.exists():
+        print("Loading AG News from local storage...")
+        dataset = load_from_disk(str(RAW_DATA_PATH))
 
-def analyse_data(ds):
-    print(f"Shape: {ds.shape()}")
-    print(f"5 first lignes: {ds.head()}")
-    print(f"5 last lignes: {ds.tail()}")
-    print(f"types: {ds.dtypes}")
-    print("Info: ")
-    ds.info()
-    print(f"Describe: {ds.describe()}")
+    else:
+        print("Downloading AG News from Hugging Face...")
+        dataset = load_dataset("fancyzhx/ag_news")
 
-def upload_data(train_df, test_df):
-    raw_dir = Path(__file__).resolve().parent.parent.parent / "data" / "raw"
-    raw_dir.mkdir(parents=True, exist_ok=True)
-    train_path = raw_dir / "train.csv"
-    test_path = raw_dir / "test.csv"
-    train_df.to_csv(train_path, index=False, encoding="utf-8")
-    test_df.to_csv(test_path, index=False, encoding="utf-8")
-    print(f"Saved {len(train_df)} train rows to {train_path}")
-    print(f"Saved {len(test_df)} test rows to {test_path}")
+        print("Saving original dataset...")
+        dataset.save_to_disk(str(RAW_DATA_PATH))
+
+    return dataset
+
+
+if __name__ == "__main__":
+
+    dataset = load_ag_news()
+
+    print("\nRaw dataset saved successfully!")
+    print(dataset)
+
+    print("\nTraining example:")
+    print(dataset["train"][0])
+
+    print("\nTesting example:")
+    print(dataset["test"][0])
