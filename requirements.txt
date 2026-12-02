@@ -10,3 +10,4 @@ keras
 jupyter
 joblib
 streamlit
+transformers
