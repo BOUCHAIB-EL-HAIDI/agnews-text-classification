@@ -22,15 +22,15 @@ Thumbs.db
 
 # Environment variables
 .env
+.env.*
 
-# Large datasets
-data/raw/*
-data/processed/*
+# Datasets
+data/raw/
+data/processed/
 
 # Model artifacts
-artifacts/models/*
-artifacts/embeddings/*
-artifacts/tokenizers/*
+models/
+artifacts/
 
 # Temporary files
 *.log
@@ -39,3 +39,4 @@ artifacts/tokenizers/*
 # Python testing
 .pytest_cache/
 .coverage
+htmlcov/
