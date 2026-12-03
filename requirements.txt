@@ -28,3 +28,4 @@ ipykernel
 
 # Deployment / Interface
 streamlit
+gensim==4.4.0
