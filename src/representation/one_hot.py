@@ -34,7 +34,7 @@ def encode_split(articles, encoder, batch_size=1000):
 def main():
     dataset = load_from_disk("data/processed/final")
 
-    output_dir = Path("data/processed/one_hot")
+    output_dir = Path("data/processed/representation/one_hot")
     output_dir.mkdir(parents=True, exist_ok=True)
 
     vocabulary = build_vocabulary(
