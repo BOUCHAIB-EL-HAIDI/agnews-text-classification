@@ -1,6 +1,7 @@
 # Data manipulation
 pandas
 numpy
+scipy
 
 # Data visualization
 matplotlib
@@ -15,6 +16,7 @@ nltk
 spacy
 tokenizers
 datasets
+gensim
 
 # Deep Learning
 tensorflow
