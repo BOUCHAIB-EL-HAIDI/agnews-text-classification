@@ -10,6 +10,7 @@ def main():
     model = Word2Vec.load("models/word2vec/cbow.model")
 
     output_dir = Path("data/processed/representation/cbow")
+
     output_dir.mkdir(parents=True, exist_ok=True)
 
     for split in ["train", "validation", "test"]:
