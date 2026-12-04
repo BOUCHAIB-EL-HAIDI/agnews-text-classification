@@ -9,6 +9,7 @@ def main():
     dataset = load_from_disk("data/processed/final")
     model = Word2Vec.load("models/word2vec/cbow.model")
 
+
     output_dir = Path("data/processed/representation/cbow")
 
     output_dir.mkdir(parents=True, exist_ok=True)

@@ -35,7 +35,6 @@ def main():
     dataset = load_from_disk("data/processed/final")
 
     output_dir = Path("data/processed/representation/one_hot")
-
     output_dir.mkdir(parents=True, exist_ok=True)
 
     vocabulary = build_vocabulary(
