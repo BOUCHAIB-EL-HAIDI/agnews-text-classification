@@ -16,7 +16,6 @@ nltk
 spacy
 tokenizers
 datasets
-gensim
 
 # Deep Learning
 tensorflow
