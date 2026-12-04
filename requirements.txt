@@ -1,6 +1,7 @@
 # Data manipulation
 pandas
 numpy
+scipy
 
 # Data visualization
 matplotlib
@@ -26,3 +27,4 @@ ipykernel
 
 # Deployment / Interface
 streamlit
+gensim==4.4.0
