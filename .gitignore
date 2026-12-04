@@ -1,4 +1,3 @@
-
 # Python
 __pycache__/
 *.py[cod]
@@ -9,18 +8,11 @@ __pycache__/
 venv/
 env/
 
-# Jupyter Notebook
-.ipynb_checkpoints/
-
 # IDE
 .vscode/
 .idea/
 
-# Operating System
-.DS_Store
-Thumbs.db
-
-# Environment variables
+# Environment
 .env
 .env.*
 
@@ -29,14 +21,20 @@ data/raw/
 data/processed/
 
 # Model artifacts
-models/
-artifacts/
+/models/*
+!/models/rnn/
+!/models/rnn/**
+
+# Reports
+/reports/*
+!/reports/rnn/
+!/reports/rnn/**
 
 # Temporary files
 *.log
 *.tmp
 
-# Python testing
+# Testing
 .pytest_cache/
 .coverage
 htmlcov/
