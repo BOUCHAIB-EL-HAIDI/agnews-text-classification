@@ -9,7 +9,14 @@ sys.path.append(str(PROJECT_ROOT))
 from src.representation.bow import load_processed_data
 
 OUTPUT_PATH = PROJECT_ROOT / "data" / "processed" / "glove_sequences"
-VOCAB_PATH = PROJECT_ROOT / "data" / "processed" / "representation" / "glove_model" / "vocabulary.json"
+VOCAB_PATH = (
+    PROJECT_ROOT
+    / "data"
+    / "processed"
+    / "representation"
+    / "glove_model"
+    / "vocabulary.json"
+)
 
 MAX_SEQUENCE_LENGTH = 300
 PAD_TOKEN = "[PAD]"
@@ -25,6 +32,7 @@ def run_sequences_pipeline():
     with open(VOCAB_PATH, "r", encoding="utf-8") as f:
         vocabulary = json.load(f)
 
+    # Rebuild the same deterministic word-to-ID mapping
     words = sorted(vocabulary)
 
     word_to_id = {
@@ -67,17 +75,28 @@ def run_sequences_pipeline():
 
         print(f"{split_name}: X={X.shape}, y={labels.shape}")
 
-    with open(OUTPUT_PATH / "word_vocabulary.json", "w", encoding="utf-8") as f:
+    # Save word-to-ID mapping
+    with open(
+        OUTPUT_PATH / "word_vocabulary.json",
+        "w",
+        encoding="utf-8"
+    ) as f:
         json.dump(word_to_id, f, ensure_ascii=False, indent=4)
 
+    # Save special tokens
     special_tokens = {
         PAD_TOKEN: PAD_ID,
         UNK_TOKEN: UNK_ID
     }
 
-    with open(OUTPUT_PATH / "special_tokens.json", "w", encoding="utf-8") as f:
+    with open(
+        OUTPUT_PATH / "special_tokens.json",
+        "w",
+        encoding="utf-8"
+    ) as f:
         json.dump(special_tokens, f, indent=4)
 
+    # Save configuration
     config = {
         "vocab_size": vocab_size,
         "pad_id": PAD_ID,
@@ -86,7 +105,11 @@ def run_sequences_pipeline():
         "embedding_dimension": 100
     }
 
-    with open(OUTPUT_PATH / "sequence_config.json", "w", encoding="utf-8") as f:
+    with open(
+        OUTPUT_PATH / "sequence_config.json",
+        "w",
+        encoding="utf-8"
+    ) as f:
         json.dump(config, f, indent=4)
 
     print("\nGloVe sequences prepared successfully!")
