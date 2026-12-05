@@ -24,12 +24,23 @@ data/processed/
 /models/*
 !/models/rnn/
 !/models/rnn/**
+!/models/lstm/
+!/models/lstm/**
+!/models/gru/
+!/models/gru/**
 
 # Reports
 /reports/*
 !/reports/rnn/
 !/reports/rnn/**
-
+# Evaluation results
+/results/*
+!/results/lstm/
+!/results/lstm/**
+!/results/gru/
+!/results/gru/**
+!/results/model_comparison/
+!/results/model_comparison/**
 # Temporary files
 *.log
 *.tmp
