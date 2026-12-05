@@ -1,0 +1,8 @@
+
+services:
+  agnews-app:
+    build: .
+    container_name: agnews-classifier
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
